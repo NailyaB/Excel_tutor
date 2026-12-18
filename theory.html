@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel: школьный уровень — теория</title>
+  <meta name="description" content="Короткая теория по Excel: интерфейс, ввод данных и форматирование, формулы и базовые функции.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        Excel: школьный уровень
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="theory.html" class="active" aria-current="page">Теория</a>
+        <a href="test.html">Тест</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <p class="eyebrow">Теория</p>
+      <h1>Коротко о главном</h1>
+      <p class="lead">Три темы за десять минут. Если что-то уже знакомо — сразу переходите к тесту.</p>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step" aria-hidden="true">1</span>Интерфейс</h2>
+      <ul>
+        <li><strong>Лента</strong> — вкладки «Главная», «Вставка», «Формулы», «Данные», «Вид». Здесь собраны все команды.</li>
+        <li><strong>Поле имени</strong> — адрес активной ячейки. Введите туда <code>N150</code> и нажмите Enter, чтобы мгновенно перейти к нужной ячейке.</li>
+        <li><strong>Строка формул</strong> — показывает, что записано в ячейке на самом деле: число, текст или формула.</li>
+        <li><strong>Листы</strong> — вкладки внизу книги: «Итоги», «Данные» и другие.</li>
+        <li><strong>Закрепление</strong> — «Вид» → «Закрепить области»: заголовки остаются на экране при прокрутке.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step" aria-hidden="true">2</span>Ввод данных и форматирование</h2>
+      <ul>
+        <li>Excel сам определяет тип данных. <code>00125</code> он считает числом и показывает как <code>125</code> — для артикулов заранее задайте столбцу <strong>текстовый формат</strong>.</li>
+        <li><strong>Маркер автозаполнения</strong> — квадратик в правом нижнем углу ячейки. Протяните его, чтобы получить месяцы, даты или последовательность чисел.</li>
+        <li><strong>Формат ячейки</strong> меняет только вид, а не значение: с разделителем разрядов видно <code>1 234 567</code>, а в расчётах остаётся <code>1234567</code>.</li>
+        <li><strong>Условное форматирование</strong> («Главная» → «Условное форматирование») красит ячейки по правилу, например <code>=A2&lt;СЕГОДНЯ()</code> — для просроченных дат.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step" aria-hidden="true">3</span>Формулы и функции</h2>
+      <ul>
+        <li>Формула всегда начинается со знака <code>=</code>.</li>
+        <li>Относительная ссылка <code>B2</code> при копировании сдвигается, абсолютная <code>$B$2</code> — нет. Цена после скидки 15%: <code>=A2*(1-15%)</code>.</li>
+        <li>Функции записываются по-русски: <code>=СУММ(B2:B31)</code>, <code>=СРЗНАЧ(B2:B31)</code>, <code>=ЕСЛИ(C2&gt;=60;"зачёт";"незачёт")</code>.</li>
+        <li><code>СЧЁТ</code> считает только числовые ячейки, <code>СЧЁТЗ</code> — все непустые.</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Шпаргалка по формулам и функциям</caption>
+          <thead>
+            <tr>
+              <th scope="col">Задача</th>
+              <th scope="col">Формула</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Сумма баллов</td>
+              <td><code>=СУММ(B2:B31)</code></td>
+            </tr>
+            <tr>
+              <td>Средний балл</td>
+              <td><code>=СРЗНАЧ(B2:B31)</code></td>
+            </tr>
+            <tr>
+              <td>Количество чисел</td>
+              <td><code>=СЧЁТ(B2:B31)</code></td>
+            </tr>
+            <tr>
+              <td>Зачёт / незачёт</td>
+              <td><code>=ЕСЛИ(C2&gt;=60;"зачёт";"незачёт")</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="assistant-title">
+      <h2 id="assistant-title"><span class="step" aria-hidden="true">?</span>Помощник по Excel</h2>
+      <p class="panel-text">Не уверены в формуле или команде? Спросите ИИ-помощника — он подскажет по интерфейсу, форматированию и функциям. Не отправляйте персональные данные.</p>
+      <button class="btn btn-primary" type="button" id="assistant-open">Открыть помощника</button>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="test.html">Перейти к тесту</a>
+      <a class="btn btn-ghost" href="index.html">На главную</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Excel: школьный уровень</span>
+      <span>Учебный материал для школьников</span>
+    </div>
+  </footer>
+
+  <script src="https://widget.aistudio.yandexcloud.net/scripts/widget-loader.js?channel-id=aacjc3gc07m5o03nindj" async data-locale="ru"></script>
+  <script>
+    (function () {
+      var button = document.getElementById('assistant-open');
+      var defaultText = button.textContent;
+
+      function widgetReady() {
+        return window.AiStudioChatWidget && typeof window.AiStudioChatWidget.openChat === 'function';
+      }
+
+      button.addEventListener('click', function () {
+        if (widgetReady()) {
+          window.AiStudioChatWidget.openChat();
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Помощник загружается…';
+
+        var attempts = 0;
+        var timer = window.setInterval(function () {
+          attempts += 1;
+
+          if (widgetReady()) {
+            window.clearInterval(timer);
+            button.disabled = false;
+            button.textContent = defaultText;
+            window.AiStudioChatWidget.openChat();
+          } else if (attempts >= 20) {
+            window.clearInterval(timer);
+            button.disabled = false;
+            button.textContent = 'Помощник недоступен';
+            window.setTimeout(function () {
+              button.textContent = defaultText;
+            }, 3000);
+          }
+        }, 250);
+      });
+    })();
+  </script>
+</body>
+</html>

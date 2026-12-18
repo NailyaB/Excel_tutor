@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel: школьный уровень — тест</title>
+  <meta name="description" content="Тест по Excel: 10 вопросов об интерфейсе, вводе данных, форматировании, формулах и базовых функциях. 1 балл за вопрос.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        Excel: школьный уровень
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="theory.html">Теория</a>
+        <a href="test.html" class="active" aria-current="page">Тест</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <p class="eyebrow">Промежуточный контроль</p>
+      <h1>Тест: Excel для школы</h1>
+      <p class="lead">10 вопросов · 15–20 минут · 1 балл за вопрос. В каждом вопросе выберите один верный вариант.</p>
+      <p class="test-progress" id="progress" aria-live="polite">Отвечено 0 из 10</p>
+    </section>
+
+    <form id="quiz" novalidate></form>
+
+    <p class="form-msg" id="form-msg" role="alert" hidden></p>
+
+    <div class="actions">
+      <button class="btn btn-primary" type="button" id="check">Проверить</button>
+      <button class="btn btn-ghost" type="button" id="reset">Пройти заново</button>
+    </div>
+
+    <section class="result" id="result" aria-live="polite" hidden>
+      <p class="result-label">Правильных ответов</p>
+      <p class="result-score" id="result-score"></p>
+      <p class="result-sub" id="result-sub"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Excel: школьный уровень</span>
+      <span>Учебный материал для школьников</span>
+    </div>
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      {
+        text: 'При прокрутке длинной таблицы строка заголовков уходит из виду. Какую команду нужно выполнить, чтобы заголовки оставались на экране?',
+        options: [
+          '«Вид» → «Закрепить области»',
+          '«Главная» → «Формат ячеек» → вкладка «Защита»',
+          '«Вставка» → «Таблица»',
+          '«Рецензирование» → «Защитить лист»'
+        ],
+        correct: '«Вид» → «Закрепить области»'
+      },
+      {
+        text: 'Нужно перейти к ячейке N150 на листе «Итоги» и узнать, записано там число или формула. Что для этого использовать?',
+        options: [
+          'Выбрать лист «Итоги», ввести N150 в Поле имени и посмотреть содержимое в Строке формул',
+          'Нажать Ctrl+End, чтобы курсор перешёл на последнюю заполненную ячейку листа',
+          'Открыть «Найти и заменить» и ввести в поле поиска N150',
+          'Прокрутить лист полосой прокрутки до строки 150 и визуально найти столбец N'
+        ],
+        correct: 'Выбрать лист «Итоги», ввести N150 в Поле имени и посмотреть содержимое в Строке формул'
+      },
+      {
+        text: 'Каким способом быстрее всего заполнить A2:A13 названиями месяцев по порядку?',
+        options: [
+          'Ввести «Январь» в A2 и протянуть маркер автозаполнения вниз до A13',
+          'Ввести «Январь» в A2, скопировать ячейку и вставить её в A3:A13',
+          'Ввести «Январь» в A2 и протянуть маркер вниз при нажатой клавише Ctrl',
+          'Ввести «Январь» в A2, выделить A2:A13 и выполнить «Заполнить» → «Вправо»'
+        ],
+        correct: 'Ввести «Январь» в A2 и протянуть маркер автозаполнения вниз до A13'
+      },
+      {
+        text: 'При вводе артикула 00125 Excel показывает 125. Как сохранить артикулы в исходном виде?',
+        options: [
+          'Заранее задать столбцу текстовый формат и затем ввести артикулы',
+          'Ввести артикулы и применить числовой формат с двумя знаками после запятой',
+          'Ввести артикулы и нажать «Увеличить разрядность» на вкладке «Главная»',
+          'Ввести артикулы и применить финансовый формат'
+        ],
+        correct: 'Заранее задать столбцу текстовый формат и затем ввести артикулы'
+      },
+      {
+        text: 'Число 1234567 должно выглядеть как 1 234 567, а расчёты — давать прежний результат. Что сделать?',
+        options: [
+          'Применить к ячейке числовой формат с разделителем групп разрядов',
+          'Ввести значение с пробелами: 1 234 567',
+          'Разделить значение на 1000 и дописать в заголовке «тыс. руб.»',
+          'Увеличить ширину столбца и выровнять число по правому краю'
+        ],
+        correct: 'Применить к ячейке числовой формат с разделителем групп разрядов'
+      },
+      {
+        text: 'Даты в столбце должны становиться красными, как только наступает следующий день после срока. Какой инструмент это обеспечит?',
+        options: [
+          'Условное форматирование с правилом «Формула: =A2<СЕГОДНЯ()» и красной заливкой',
+          'Ручная заливка просроченных ячеек красным цветом',
+          'Фильтр по дате с условием «До сегодняшнего дня»',
+          'Формат числа «Дата» → «Длинный формат даты»'
+        ],
+        correct: 'Условное форматирование с правилом «Формула: =A2<СЕГОДНЯ()» и красной заливкой'
+      },
+      {
+        text: 'Формулу =B2*C2 из D2 копируют вниз до D10. Как записать её, чтобы цена всегда бралась из B2?',
+        options: [
+          '=$B$2*C2',
+          '=B2*C2',
+          '=$B$2*$C$2',
+          '=B2*$C2'
+        ],
+        correct: '=$B$2*C2'
+      },
+      {
+        text: 'В A2 записана цена 4800. Какая формула даст цену после скидки 15%?',
+        options: [
+          '=A2*(1-15%)',
+          '=A2-15%',
+          '=A2-15',
+          '=A2*15%'
+        ],
+        correct: '=A2*(1-15%)'
+      },
+      {
+        text: 'В B2:B31 записаны баллы, часть ячеек содержит прочерк. Какая функция покажет количество студентов с числовым баллом?',
+        options: [
+          '=СЧЁТ(B2:B31)',
+          '=СЧЁТЗ(B2:B31)',
+          '=СУММ(B2:B31)',
+          '=СРЗНАЧ(B2:B31)'
+        ],
+        correct: '=СЧЁТ(B2:B31)'
+      },
+      {
+        text: 'Зачёт выставляется при сумме баллов 60 и выше. Какая формула для C2 это сделает?',
+        options: [
+          '=ЕСЛИ(C2>=60;"зачёт";"незачёт")',
+          '=ЕСЛИ(C2>60;"зачёт";"незачёт")',
+          '=ЕСЛИ(C2<=60;"зачёт";"незачёт")',
+          '=ЕСЛИ(C2>=60;"незачёт";"зачёт")'
+        ],
+        correct: '=ЕСЛИ(C2>=60;"зачёт";"незачёт")'
+      }
+    ];
+
+    const LETTERS = ['А', 'Б', 'В', 'Г'];
+
+    const form = document.getElementById('quiz');
+    const checkBtn = document.getElementById('check');
+    const resetBtn = document.getElementById('reset');
+    const progressEl = document.getElementById('progress');
+    const msgEl = document.getElementById('form-msg');
+    const resultBox = document.getElementById('result');
+    const resultScore = document.getElementById('result-score');
+    const resultSub = document.getElementById('result-sub');
+
+    let items = [];
+
+    function shuffle(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function plural(n, one, few, many) {
+      const n10 = n % 10;
+      const n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return one;
+      if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+      return many;
+    }
+
+    function render() {
+      form.innerHTML = '';
+      items = QUESTIONS.map(function (question, qi) {
+        const options = shuffle(question.options);
+
+        const card = document.createElement('section');
+        card.className = 'question';
+        card.setAttribute('role', 'group');
+        card.setAttribute('aria-labelledby', 'q-title-' + qi);
+
+        const title = document.createElement('p');
+        title.className = 'q-title';
+        title.id = 'q-title-' + qi;
+
+        const num = document.createElement('span');
+        num.className = 'q-num';
+        num.textContent = String(qi + 1);
+        num.setAttribute('aria-hidden', 'true');
+
+        const titleText = document.createElement('span');
+        titleText.textContent = question.text;
+
+        title.append(num, titleText);
+        card.append(title);
+
+        const optionsWrap = document.createElement('div');
+        optionsWrap.className = 'options';
+
+        options.forEach(function (option, oi) {
+          const label = document.createElement('label');
+          label.className = 'option';
+
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'q' + (qi + 1);
+          input.value = String(oi);
+
+          const letter = document.createElement('span');
+          letter.className = 'option-letter';
+          letter.textContent = LETTERS[oi];
+          letter.setAttribute('aria-hidden', 'true');
+
+          const text = document.createElement('span');
+          text.className = 'option-text';
+          text.textContent = option;
+
+          label.append(input, letter, text);
+          optionsWrap.append(label);
+        });
+
+        card.append(optionsWrap);
+        form.append(card);
+
+        return {
+          options: options,
+          correctIndex: options.indexOf(question.correct),
+          card: card
+        };
+      });
+
+      checkBtn.disabled = false;
+      msgEl.hidden = true;
+      resultBox.hidden = true;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answered = items.filter(function (item) {
+        return item.card.querySelector('input:checked');
+      }).length;
+      progressEl.textContent = 'Отвечено ' + answered + ' из ' + items.length;
+    }
+
+    function checkAnswers() {
+      const missing = [];
+
+      items.forEach(function (item) {
+        item.card.classList.remove('missing', 'correct', 'wrong');
+        if (!item.card.querySelector('input:checked')) {
+          item.card.classList.add('missing');
+          missing.push(item);
+        }
+      });
+
+      if (missing.length) {
+        msgEl.textContent = 'Ответьте на все вопросы: осталось ' + missing.length + ' ' +
+          plural(missing.length, 'вопрос', 'вопроса', 'вопросов') + '.';
+        msgEl.hidden = false;
+        missing[0].card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      msgEl.hidden = true;
+      let score = 0;
+
+      items.forEach(function (item) {
+        const chosen = item.card.querySelector('input:checked');
+        const isCorrect = Number(chosen.value) === item.correctIndex;
+
+        if (isCorrect) score += 1;
+
+        item.card.classList.add(isCorrect ? 'correct' : 'wrong');
+
+        item.card.querySelectorAll('input').forEach(function (input) {
+          input.disabled = true;
+        });
+
+        item.card.querySelectorAll('.option').forEach(function (label, index) {
+          label.classList.add('is-locked');
+          if (index === item.correctIndex) label.classList.add('is-correct');
+        });
+
+        const badge = document.createElement('span');
+        badge.className = 'q-badge';
+        badge.textContent = isCorrect ? 'Верно' : 'Неверно';
+        item.card.querySelector('.q-title').append(badge);
+
+        if (!isCorrect) {
+          const note = document.createElement('p');
+          note.className = 'answer-note';
+          const label = document.createElement('strong');
+          label.textContent = 'Верный ответ: ';
+          const code = document.createElement('code');
+          code.textContent = item.options[item.correctIndex];
+          note.append(label, code);
+          item.card.append(note);
+        }
+      });
+
+      const percent = Math.round((score / items.length) * 100);
+      resultScore.textContent = score + ' из ' + items.length;
+      resultSub.textContent = score + ' ' + plural(score, 'балл', 'балла', 'баллов') + ' · ' + percent + '%';
+      resultBox.hidden = false;
+      checkBtn.disabled = true;
+
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('change', function (event) {
+      const card = event.target.closest('.question');
+      if (card) card.classList.remove('missing');
+      updateProgress();
+    });
+
+    checkBtn.addEventListener('click', checkAnswers);
+
+    resetBtn.addEventListener('click', function () {
+      render();
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    render();
+  </script>
+</body>
+</html>
